@@ -1,0 +1,27 @@
+# Working notes, not published
+CLAUDE.md
+PROJECT_BRIEF.md
+.claude/
+RELEASE_CHECKLIST.md
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+dist/
+build/
+
+# Data: downloads are fetched, not committed
+data/raw/
+
+# Outputs: only the published results of the full run
+outputs/*
+!outputs/alberta/
+outputs/alberta/*.duckdb
+
+# Docs build
+site/

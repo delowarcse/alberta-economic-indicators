@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "alberta-economic-indicators"
+version = "0.1.0"
+description = "Reproducible monthly economic indicator pipeline with data checks, a composite activity index, forecasts scored by rolling-origin backtests, pseudo-real-time nowcasts and a dashboard. Statistics Canada and EIA sources built in."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Delowar Hossain" }]
+requires-python = ">=3.10"
+keywords = ["economic indicators", "statistics canada", "forecasting", "backtesting", "nowcasting", "alberta", "duckdb"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "duckdb>=1.1",
+    "pandas>=2.1",
+    "numpy>=1.26",
+    "pyarrow>=15",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "requests>=2.31",
+    "scipy>=1.11",
+    "statsmodels>=0.14.2",
+    "xlrd>=2.0",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.46", "plotly>=5.20"]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    "mkdocs-material>=9.5",
+]
+
+[project.scripts]
+econ = "econind.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/delowarcse/alberta-economic-indicators"
+Documentation = "https://delowarcse.github.io/alberta-economic-indicators/"
+Issues = "https://github.com/delowarcse/alberta-economic-indicators/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/econind"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"configs/demo.yaml" = "econind/sample/demo.yaml"
+"data/sample/observations.csv.gz" = "econind/sample/observations.csv.gz"
+"data/sample/manifest.json" = "econind/sample/manifest.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "configs", "data/sample", "examples", "tests", "scripts", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--cov=econind --cov-report=term-missing"
+filterwarnings = [
+    # statsmodels warns on short or flat training windows in the tests; the
+    # fits still return, and the backtest records any that fail.
+    "ignore::statsmodels.tools.sm_exceptions.ConvergenceWarning",
+    "ignore::RuntimeWarning",
+    "ignore::UserWarning",
+]
+
+[tool.coverage.run]
+source = ["econind"]
+omit = ["*/econind/app.py", "*/econind/__main__.py"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# The formatter keeps code to the line length; long strings are left whole.
+ignore = ["E501"]
