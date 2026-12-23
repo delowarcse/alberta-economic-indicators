@@ -1,0 +1,29 @@
+site_name: Alberta economic indicators
+site_url: https://delowarcse.github.io/alberta-economic-indicators/
+repo_url: https://github.com/delowarcse/alberta-economic-indicators
+repo_name: delowarcse/alberta-economic-indicators
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Use it on your own series: own-data.md
+  - Results for Alberta: results.md
+  - Methods: methods.md
+  - Data sources: data.md
+  - Dashboard: app.md
+  - Configuration: configuration.md
+  - Command line: cli.md
+  - Performance: performance.md
+  - Using it in your organization: adoption.md
+  - FAQ: faq.md

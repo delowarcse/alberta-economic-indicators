@@ -1,0 +1,12 @@
+.git
+.venv
+.claude
+CLAUDE.md
+PROJECT_BRIEF.md
+RELEASE_CHECKLIST.md
+data/raw
+outputs
+site
+**/__pycache__
+.pytest_cache
+.ruff_cache

@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check src tests scripts streamlit_app.py
+      - run: ruff format --check src tests scripts streamlit_app.py
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev,app]"
+      - run: pytest --cov=econind --cov-report=term-missing --cov-fail-under=80
+
+  demo:
+    # The one-command demo must run offline from the sample packaged in the wheel.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install .
+      - run: cd /tmp && econ demo --outputs /tmp/demo
+      - uses: actions/upload-artifact@v5
+        with:
+          name: demo-outputs
+          path: |
+            /tmp/demo/
+            !/tmp/demo/econ.duckdb
+
+  app:
+    # The dashboard must start and render every tab on the committed Alberta results.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[app]"
+      - run: python scripts/app_smoke.py
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: mkdocs build --strict
+
+  docker:
+    # Build the image the README describes and run the demo inside it as its
+    # unprivileged user, from the sample packaged in the wheel.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t econ .
+      - run: docker run --rm econ econ --version
+      - run: docker run --rm econ econ demo

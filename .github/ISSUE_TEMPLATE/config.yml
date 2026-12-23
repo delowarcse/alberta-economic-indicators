@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://delowarcse.github.io/alberta-economic-indicators/
+    about: Getting started, using your own series, the configuration reference, methods and the FAQ.
+  - name: Report a security problem
+    url: https://github.com/delowarcse/alberta-economic-indicators/security/advisories/new
+    about: Please report vulnerabilities privately.

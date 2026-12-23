@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "alberta-economic-indicators: a reproducible monthly economic indicator pipeline with backtested forecasts and pseudo-real-time nowcasts"
+version: 0.1.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/delowarcse/alberta-economic-indicators"
+url: "https://delowarcse.github.io/alberta-economic-indicators/"
+abstract: >-
+  An open-source Python tool that fetches monthly economic series from the
+  Statistics Canada Web Data Service, the U.S. Energy Information
+  Administration or a user's own CSV files, defined in a YAML catalogue, with
+  a manifest of requests, hashes, licences and measured publication lags; checks
+  them for gaps, duplicates, quality flags, freshness, outliers and revisions;
+  computes monthly and yearly changes and a composite activity index from
+  standardized growth rates; scores seasonal naive, naive, ETS, SARIMA and
+  regression forecasts by rolling-origin backtests and uses each series' best
+  model; and evaluates bridge-regression nowcasts in pseudo-real time. It
+  writes a briefing note and serves a Streamlit dashboard, with results for
+  twelve Alberta series built only from public data.
+keywords:
+  - economic indicators
+  - Statistics Canada
+  - Alberta
+  - forecasting
+  - backtesting
+  - nowcasting
+  - composite index
+  - DuckDB
+authors:
+  - family-names: Hossain
+    given-names: Delowar

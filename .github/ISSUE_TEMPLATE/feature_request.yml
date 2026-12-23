@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a capability, a series or a model
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to brief, track or forecast, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How you would like it to work. For a new series, give the table number and what it measures; for a new source, its URL and licence.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Who would use this (for example a ministry analyst, a municipality, an economic development agency, a student).
