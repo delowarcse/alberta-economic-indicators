@@ -115,8 +115,14 @@ def step_indicators(config: Config) -> tuple[pd.DataFrame, dict]:
     d = _dir(config, "indicators")
     long.assign(period=long["period"].dt.strftime("%Y-%m")).to_csv(d / "indicators.csv", index=False)
     latest.to_csv(d / "latest.csv", index=False)
-    index, summary = composite.build(config, clean)
     c = _dir(config, "composite")
+    if not any(s.activity for s in config.series):
+        # Nothing is marked as an activity measure, so there is no index to
+        # build; remove any left from an earlier run so nothing reads it.
+        for f in ("index.csv", "summary.json"):
+            (c / f).unlink(missing_ok=True)
+        return latest, {}
+    index, summary = composite.build(config, clean)
     out = index.copy()
     out.index = out.index.strftime("%Y-%m")
     out.to_csv(c / "index.csv")
@@ -231,17 +237,19 @@ def run_summary(config: Config) -> dict:
     """Headline numbers, read back from the files the steps wrote."""
     out = config.out_dir
     q = pd.read_csv(out / "quality" / "summary.csv")
-    comp = json.loads((out / "composite" / "summary.json").read_text(encoding="utf-8"))
+    comp_path = out / "composite" / "summary.json"
+    comp = json.loads(comp_path.read_text(encoding="utf-8")) if comp_path.exists() else {}
     summary = {
         "name": config.name,
         "series": len(config.series),
         "observations": int(q["n"].sum()),
         "quality_status": q["status"].value_counts().to_dict(),
-        "composite_latest": {
-            k: comp[k] for k in ("latest_period", "latest_value", "latest_percentile", "latest_n_series")
-        },
-        "composite_equal_pc1_correlation": comp["equal_pc1_correlation"],
     }
+    if comp:
+        summary["composite_latest"] = {
+            k: comp[k] for k in ("latest_period", "latest_value", "latest_percentile", "latest_n_series")
+        }
+        summary["composite_equal_pc1_correlation"] = comp["equal_pc1_correlation"]
     if (out / "backtest" / "beat_table.csv").exists():
         bt = pd.read_csv(out / "backtest" / "beat_table.csv")
         allb = bt[bt["sample"] == "all"]

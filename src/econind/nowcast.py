@@ -32,6 +32,19 @@ from scipy.stats import norm
 from .config import Config, NowcastTarget
 from .panel import series_values, transform, untransform
 
+CURRENT_COLUMNS = [
+    "target",
+    "period",
+    "based_on_target_through",
+    "indicators_used",
+    "growth",
+    "growth_lo",
+    "growth_hi",
+    "nowcast",
+    "lo",
+    "hi",
+]
+
 EVAL_COLUMNS = [
     "target",
     "period",
@@ -217,4 +230,4 @@ def current(
             }
         )
         m = m + pd.DateOffset(months=1)
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=CURRENT_COLUMNS)

@@ -67,6 +67,9 @@ def cmd_indicators(args) -> int:
     latest, comp = step_indicators(cfg)
     for r in latest.itertuples():
         print(f"- {r.summary}")
+    if not comp:
+        print("\nNo series is marked activity: true, so no composite index was built.")
+        return 0
     print(
         f"\nComposite activity index {comp['latest_period']}: {comp['latest_value']:+.2f} "
         f"(higher than {comp['latest_percentile']:.0f}% of months since {comp['first_period'][:4]})"
@@ -222,6 +225,8 @@ def cmd_lookup(args) -> int:
         print(f"\nDimension {dim['dimensionPositionId']}: {dim['dimensionNameEn']}")
         members = dim["member"]
         shown = [m for m in members if find in m["memberNameEn"].lower()] if find else members
+        if find and not shown:
+            print(f"  (no member matches {args.find!r}; {len(members)} members)")
         for m in shown[: args.limit]:
             print(f"  {m['memberId']:>5}  {m['memberNameEn']}")
         if len(shown) > args.limit:

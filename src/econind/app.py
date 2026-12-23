@@ -124,8 +124,9 @@ def tab_overview(d: dict) -> None:
     cs = d["comp_summary"]
     st.subheader("Composite activity index")
     comp = d["comp"]
+    names = dict(zip(d["latest"]["series_id"], d["latest"]["name"], strict=True))
     if not comp.empty:
-        comp = comp.assign(period=pd.to_datetime(comp["period"]))
+        comp = comp.assign(period=pd.to_datetime(comp["period"])).dropna(subset=["equal"])
         fig = go.Figure()
         fig.add_trace(
             go.Scatter(
@@ -150,7 +151,7 @@ def tab_overview(d: dict) -> None:
     if cs:
         from econind.brief import composite_sentence
 
-        st.markdown(composite_sentence(cs))
+        st.markdown(composite_sentence(cs, names))
         st.caption(
             f"Built from year-over-year changes of {cs['smoothing_months']}-month averages of "
             f"{len(cs['series'])} activity series, signed so that higher is better and standardized. "
@@ -161,7 +162,7 @@ def tab_overview(d: dict) -> None:
         fig = go.Figure(
             go.Bar(
                 x=contrib.values,
-                y=[c.replace("_", " ") for c in contrib.index],
+                y=[names.get(c, c) for c in contrib.index],
                 orientation="h",
                 marker_color=[GOOD if v > 0 else BAD for v in contrib.values],
             )
@@ -260,7 +261,13 @@ def tab_backtest(d: dict) -> None:
     horizon = st.select_slider(
         "Horizon (months)", sorted(b["horizon"].unique()), value=sorted(b["horizon"].unique())[0]
     )
-    h = b[b.horizon == horizon].pivot_table(index="series_id", columns="model", values=metric)
+    hb = b[b.horizon == horizon]
+    if metric == "rel_mae":
+        # The benchmark is 1 by definition, so its column says nothing.
+        hb = hb[hb.model != "seasonal_naive"]
+    names = dict(zip(d["latest"]["series_id"], d["latest"]["name"], strict=True))
+    h = hb.pivot_table(index="series_id", columns="model", values=metric)
+    h.index = [names.get(i, i) for i in h.index]
     h.columns = [MODEL_NAMES.get(c, c) for c in h.columns]
     mid = 0.8 if metric == "coverage" else 1.0
     fig = go.Figure(
@@ -342,7 +349,20 @@ def tab_nowcast(d: dict) -> None:
         )
     c = cur[cur.target == tgt] if not cur.empty else cur
     if len(c):
-        st.dataframe(c, hide_index=True, width="stretch")
+        st.markdown("**Nowcasts for months not yet published**")
+        show = pd.DataFrame(
+            {
+                "Month": c["period"],
+                "Based on published data through": c["based_on_target_through"],
+                "Monthly change, %": c["growth"].round(1),
+                "80% range, %": [
+                    f"{lo:+.1f} to {hi:+.1f}" for lo, hi in zip(c["growth_lo"], c["growth_hi"], strict=True)
+                ],
+                "Nowcast level": c["nowcast"].map(fmt),
+                "80% range": [f"{fmt(lo)} to {fmt(hi)}" for lo, hi in zip(c["lo"], c["hi"], strict=True)],
+            }
+        )
+        st.dataframe(show, hide_index=True, width="stretch")
 
 
 def tab_quality(d: dict) -> None:

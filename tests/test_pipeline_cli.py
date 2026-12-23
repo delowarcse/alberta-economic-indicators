@@ -117,3 +117,15 @@ def test_version(capsys):
     with pytest.raises(SystemExit):
         cli.main(["--version"])
     assert "econ" in capsys.readouterr().out
+
+
+def test_run_without_activity_series(config):
+    # CSV sources and no series marked as an activity measure: no composite, still a brief.
+    for s in config.series:
+        s.activity = False
+    config.backtest.origins = 2
+    summary = cli.run_all(config, jobs=1)
+    assert "composite_latest" not in summary
+    assert not (config.out_dir / "composite" / "summary.json").exists()
+    brief = (config.out_dir / "brief.md").read_text(encoding="utf-8")
+    assert "## Headline" not in brief and "user-supplied files" in brief

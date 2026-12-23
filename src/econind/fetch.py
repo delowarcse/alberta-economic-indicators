@@ -117,7 +117,7 @@ def fetch_live(
     manifest = {
         "fetched_at": fetched_at.isoformat(),
         "origin": "live",
-        "raw_dir": str(raw_dir),
+        "raw_dir": raw_dir.as_posix(),
         "requests": [
             {
                 "name": r.name,
