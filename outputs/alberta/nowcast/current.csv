@@ -1,0 +1,3 @@
+target,period,based_on_target_through,indicators_used,growth,growth_lo,growth_hi,nowcast,lo,hi
+manufacturing_sales,2026-11,2026-10,"employment,housing_starts,wti",-1.17167,-5.07348,2.73013,1.14907e+07,1.10509e+07,1.19479e+07
+retail_sales,2026-11,2026-10,"employment,housing_starts,wti",-0.645274,-3.54476,2.25421,9.63272e+06,9.35744e+06,9.91611e+06

@@ -1,0 +1,13 @@
+series_id,model,mean_mase,benchmark_mase,beats_benchmark
+building_permits,sarima,0.9443,1.3940,True
+cpi,sarima,0.4606,1.5037,True
+crude_oil_production,sarima,0.4783,0.7491,True
+ei_beneficiaries,naive,1.4464,2.5601,True
+employment,sarima,0.7943,1.5121,True
+exports,sarima,1.1077,1.6801,True
+housing_starts,ets,0.7657,0.9657,True
+manufacturing_sales,naive,0.9636,1.5651,True
+retail_sales,sarima,0.5445,1.0451,True
+unemployment_rate,naive,1.0425,1.6846,True
+weekly_earnings,sarima,0.3720,0.8886,True
+wti,naive,0.6296,0.9798,True

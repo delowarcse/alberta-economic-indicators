@@ -1,0 +1,13 @@
+series_id,checked_as_of,status,n,first,latest,expected_latest,publication_lag_days,gaps,duplicates,flagged_values,outliers,revised_since_previous,max_revision_pct
+employment,2026-12-23,ok,611,1976-01,2026-11,2026-11,4,0,0,0,4,0,
+unemployment_rate,2026-12-23,ok,611,1976-01,2026-11,2026-11,4,0,0,0,3,0,
+cpi,2026-12-23,ok,579,1978-09,2026-11,2026-10,24,0,0,0,5,0,
+weekly_earnings,2026-12-23,ok,310,2001-01,2026-10,2026-09,53,0,0,0,1,0,
+retail_sales,2026-12-23,ok,118,2017-01,2026-10,2026-09,48,0,0,0,5,0,
+manufacturing_sales,2026-12-23,ok,418,1992-01,2026-10,2026-09,44,0,0,0,2,0,
+housing_starts,2026-12-23,ok,443,1990-01,2026-11,2026-10,16,0,0,0,0,0,
+building_permits,2026-12-23,ok,106,2018-01,2026-10,2026-10,41,0,0,0,0,0,
+ei_beneficiaries,2026-12-23,ok,358,1997-01,2026-10,2026-09,46,0,0,0,7,0,
+crude_oil_production,2026-12-23,ok,129,2016-01,2026-09,2026-09,61,0,0,0,1,0,
+exports,2026-12-23,ok,358,1997-01,2026-10,2026-10,38,0,0,0,0,0,
+wti,2026-12-23,ok,491,1986-01,2026-11,2026-11,5,0,0,0,4,0,

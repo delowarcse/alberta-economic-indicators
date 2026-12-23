@@ -1,0 +1,44 @@
+{
+  "name": "Alberta",
+  "series": 12,
+  "observations": 4532,
+  "quality_status": {
+    "ok": 12
+  },
+  "composite_latest": {
+    "latest_period": "2026-10",
+    "latest_value": 0.4889081905285055,
+    "latest_percentile": 81.43564356435643,
+    "latest_n_series": 8
+  },
+  "composite_equal_pc1_correlation": 0.9755261010075973,
+  "backtest": {
+    "series_horizons": 48,
+    "best_model_beats_seasonal_naive": 44,
+    "selected_models": {
+      "building_permits": "sarima",
+      "cpi": "sarima",
+      "crude_oil_production": "sarima",
+      "ei_beneficiaries": "naive",
+      "employment": "sarima",
+      "exports": "sarima",
+      "housing_starts": "ets",
+      "manufacturing_sales": "naive",
+      "retail_sales": "sarima",
+      "unemployment_rate": "naive",
+      "weekly_earnings": "sarima",
+      "wti": "naive"
+    },
+    "forecasts_scored": 23980
+  },
+  "nowcast": {
+    "manufacturing_sales": {
+      "relative_rmse": 0.916,
+      "n": 72
+    },
+    "retail_sales": {
+      "relative_rmse": 0.973,
+      "n": 68
+    }
+  }
+}

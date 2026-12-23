@@ -1,0 +1,45 @@
+{
+  "method": "equal-weight mean of standardized year-over-year changes of 3-month averages",
+  "smoothing_months": 3,
+  "min_series": 4,
+  "series": [
+    "employment",
+    "unemployment_rate",
+    "retail_sales",
+    "manufacturing_sales",
+    "housing_starts",
+    "building_permits",
+    "ei_beneficiaries",
+    "crude_oil_production",
+    "exports"
+  ],
+  "first_period": "1993-03",
+  "latest_period": "2026-10",
+  "latest_value": 0.4889081905285055,
+  "latest_n_series": 8,
+  "latest_percentile": 81.43564356435643,
+  "latest_contributions": {
+    "building_permits": -0.05032679939501628,
+    "housing_starts": -0.03757680296518832,
+    "employment": 0.015501921912997294,
+    "ei_beneficiaries": 0.04304126673297008,
+    "unemployment_rate": 0.08217481571355945,
+    "exports": 0.10541544148105249,
+    "retail_sales": 0.11750609058043056,
+    "manufacturing_sales": 0.2131722564677002
+  },
+  "pc1_loadings": {
+    "employment": 0.4647,
+    "unemployment_rate": 0.5223,
+    "retail_sales": 0.2352,
+    "manufacturing_sales": 0.4307,
+    "housing_starts": 0.1445,
+    "building_permits": 0.2252,
+    "ei_beneficiaries": -0.126,
+    "crude_oil_production": 0.2471,
+    "exports": 0.3489
+  },
+  "pc1_variance_share": 0.6187267183590326,
+  "pc1_first_period": "2019-03",
+  "equal_pc1_correlation": 0.9755261010075973
+}

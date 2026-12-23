@@ -1,0 +1,296 @@
+{
+  "fetched_at": "2026-12-23T20:36:56+00:00",
+  "origin": "live",
+  "raw_dir": "data/raw/20261223T203656Z",
+  "requests": [
+    {
+      "name": "statcan_series_info",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromCubePidCoord",
+      "body": [
+        {
+          "productId": 14100287,
+          "coordinate": "10.3.1.1.1.1.0.0.0.0"
+        },
+        {
+          "productId": 14100287,
+          "coordinate": "10.7.1.1.1.1.0.0.0.0"
+        },
+        {
+          "productId": 18100004,
+          "coordinate": "23.2.0.0.0.0.0.0.0.0"
+        },
+        {
+          "productId": 14100223,
+          "coordinate": "10.2.2.0.0.0.0.0.0.0"
+        },
+        {
+          "productId": 20100056,
+          "coordinate": "16.1.1.2.0.0.0.0.0.0"
+        },
+        {
+          "productId": 16100048,
+          "coordinate": "9.1.2.1.0.0.0.0.0.0"
+        },
+        {
+          "productId": 34100158,
+          "coordinate": "12.0.0.0.0.0.0.0.0.0"
+        },
+        {
+          "productId": 34100292,
+          "coordinate": "10.1.1.1.2.0.0.0.0.0"
+        },
+        {
+          "productId": 14100011,
+          "coordinate": "10.2.1.1.0.0.0.0.0.0"
+        },
+        {
+          "productId": 25100063,
+          "coordinate": "10.2.1.0.0.0.0.0.0.0"
+        },
+        {
+          "productId": 12100175,
+          "coordinate": "10.2.1.1.0.0.0.0.0.0"
+        }
+      ],
+      "bytes": 4316,
+      "sha256": "0f8bd19f52cd888bc276365f90d2198d7419a04d7b3401c807ccd15ad4c427f1"
+    },
+    {
+      "name": "statcan_vectors",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getBulkVectorDataByRange",
+      "body": {
+        "vectorIds": [
+          "2064512",
+          "2064516",
+          "41692327",
+          "79311387",
+          "1446859973",
+          "807466",
+          "52300168",
+          "1675119717",
+          "64549467",
+          "107757710",
+          "1567090443"
+        ],
+        "startDataPointReleaseDate": "1900-01-01T00:00",
+        "endDataPointReleaseDate": "2026-12-25T23:59"
+      },
+      "bytes": 932721,
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c"
+    },
+    {
+      "name": "eia_RWTC",
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RWTCm.xls",
+      "body": null,
+      "bytes": 55808,
+      "sha256": "e14fcadf1150c16ac517ae2a21402d3c9051899331a924fa2a6c3aacfb77ed4e"
+    }
+  ],
+  "series": [
+    {
+      "series_id": "employment",
+      "source": "statcan",
+      "title": "Alberta;Employment;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
+      "vector": 2064512,
+      "table_id": "14-10-0287-01",
+      "coordinate": "10.3.1.1.1.1",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 4,
+      "lag_measured": true,
+      "n_points": 611,
+      "first_period": "1976-01",
+      "last_period": "2026-11",
+      "latest_release": "2026-12-04T08:30:00"
+    },
+    {
+      "series_id": "unemployment_rate",
+      "source": "statcan",
+      "title": "Alberta;Unemployment rate;Total - Gender;15 years and over;Estimate;Seasonally adjusted",
+      "vector": 2064516,
+      "table_id": "14-10-0287-01",
+      "coordinate": "10.7.1.1.1.1",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 4,
+      "lag_measured": true,
+      "n_points": 611,
+      "first_period": "1976-01",
+      "last_period": "2026-11",
+      "latest_release": "2026-12-04T08:30:00"
+    },
+    {
+      "series_id": "cpi",
+      "source": "statcan",
+      "title": "Alberta;All-items",
+      "vector": 41692327,
+      "table_id": "18-10-0004-01",
+      "coordinate": "23.2",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 24,
+      "lag_measured": true,
+      "n_points": 579,
+      "first_period": "1978-09",
+      "last_period": "2026-11",
+      "latest_release": "2026-12-14T08:30:00"
+    },
+    {
+      "series_id": "weekly_earnings",
+      "source": "statcan",
+      "title": "Alberta;Average weekly earnings including overtime for all employees;Industrial aggregate excluding unclassified businesses",
+      "vector": 79311387,
+      "table_id": "14-10-0223-01",
+      "coordinate": "10.2.2",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410022301",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 53,
+      "lag_measured": true,
+      "n_points": 310,
+      "first_period": "2001-01",
+      "last_period": "2026-10",
+      "latest_release": "2026-12-23T08:30:00"
+    },
+    {
+      "series_id": "retail_sales",
+      "source": "statcan",
+      "title": "Alberta;Retail trade;Total retail sales;Seasonally adjusted",
+      "vector": 1446859973,
+      "table_id": "20-10-0056-01",
+      "coordinate": "16.1.1.2",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010005601",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 48,
+      "lag_measured": true,
+      "n_points": 118,
+      "first_period": "2017-01",
+      "last_period": "2026-10",
+      "latest_release": "2026-12-18T08:30:00"
+    },
+    {
+      "series_id": "manufacturing_sales",
+      "source": "statcan",
+      "title": "Alberta;Sales of goods manufactured (shipments);Seasonally adjusted;Manufacturing",
+      "vector": 807466,
+      "table_id": "16-10-0048-01",
+      "coordinate": "9.1.2.1",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610004801",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 44,
+      "lag_measured": true,
+      "n_points": 418,
+      "first_period": "1992-01",
+      "last_period": "2026-10",
+      "latest_release": "2026-12-14T08:30:00"
+    },
+    {
+      "series_id": "housing_starts",
+      "source": "statcan",
+      "title": "Alberta",
+      "vector": 52300168,
+      "table_id": "34-10-0158-01",
+      "coordinate": "12",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015801",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 16,
+      "lag_measured": true,
+      "n_points": 443,
+      "first_period": "1990-01",
+      "last_period": "2026-11",
+      "latest_release": "2026-12-16T08:30:00"
+    },
+    {
+      "series_id": "building_permits",
+      "source": "statcan",
+      "title": "Alberta;Total residential and non-residential;Types of work, total;Value of permits;Seasonally adjusted, current",
+      "vector": 1675119717,
+      "table_id": "34-10-0292-01",
+      "coordinate": "10.1.1.1.2",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410029201",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 41,
+      "lag_measured": true,
+      "n_points": 106,
+      "first_period": "2018-01",
+      "last_period": "2026-10",
+      "latest_release": "2026-12-11T08:30:00"
+    },
+    {
+      "series_id": "ei_beneficiaries",
+      "source": "statcan",
+      "title": "Alberta;Regular benefits;Both sexes;15 years and over",
+      "vector": 64549467,
+      "table_id": "14-10-0011-01",
+      "coordinate": "10.2.1.1",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410001101",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 46,
+      "lag_measured": true,
+      "n_points": 358,
+      "first_period": "1997-01",
+      "last_period": "2026-10",
+      "latest_release": "2026-12-16T08:30:00"
+    },
+    {
+      "series_id": "crude_oil_production",
+      "source": "statcan",
+      "title": "Alberta;Crude oil production;Cubic metres",
+      "vector": 107757710,
+      "table_id": "25-10-0063-01",
+      "coordinate": "10.2.1",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510006301",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 61,
+      "lag_measured": true,
+      "n_points": 129,
+      "first_period": "2016-01",
+      "last_period": "2026-09",
+      "latest_release": "2026-11-30T08:30:00"
+    },
+    {
+      "series_id": "exports",
+      "source": "statcan",
+      "title": "Alberta;Domestic export;Total of all merchandise;All countries",
+      "vector": 1567090443,
+      "table_id": "12-10-0175-01",
+      "coordinate": "10.2.1.1",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210017501",
+      "licence": "Statistics Canada Open Licence",
+      "sha256": "4e6137241e711f9781f7c85cd6a8773d89e1cc1d7b269bb881a774ed304c3c8c",
+      "publication_lag_days": 38,
+      "lag_measured": true,
+      "n_points": 358,
+      "first_period": "1997-01",
+      "last_period": "2026-10",
+      "latest_release": "2026-12-08T08:30:00"
+    },
+    {
+      "series_id": "wti",
+      "source": "eia",
+      "title": "EIA series RWTC",
+      "vector": null,
+      "table_id": null,
+      "coordinate": null,
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RWTCm.xls",
+      "licence": "Public domain, U.S. Energy Information Administration",
+      "sha256": "e14fcadf1150c16ac517ae2a21402d3c9051899331a924fa2a6c3aacfb77ed4e",
+      "publication_lag_days": 5,
+      "lag_measured": false,
+      "n_points": 491,
+      "first_period": "1986-01",
+      "last_period": "2026-11",
+      "latest_release": null
+    }
+  ],
+  "fetch_id": 2
+}

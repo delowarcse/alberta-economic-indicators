@@ -1,0 +1,33 @@
+series_id,check,severity,period,detail
+employment,outliers,info,2020-03,month-to-month change is -12.5 robust standard deviations from typical
+employment,outliers,info,2020-04,month-to-month change is -23.9 robust standard deviations from typical
+employment,outliers,info,2020-06,month-to-month change is +10.4 robust standard deviations from typical
+employment,outliers,info,2020-07,month-to-month change is +5.7 robust standard deviations from typical
+unemployment_rate,outliers,info,2020-04,month-to-month change is +14.5 robust standard deviations from typical
+unemployment_rate,outliers,info,2020-05,month-to-month change is +7.8 robust standard deviations from typical
+unemployment_rate,outliers,info,2020-07,month-to-month change is -8.1 robust standard deviations from typical
+cpi,outliers,info,2001-05,change in the year-over-year rate is +5.4 robust standard deviations from typical
+cpi,outliers,info,2001-11,change in the year-over-year rate is -7.2 robust standard deviations from typical
+cpi,outliers,info,2002-01,change in the year-over-year rate is +8.0 robust standard deviations from typical
+cpi,outliers,info,2002-05,change in the year-over-year rate is -5.8 robust standard deviations from typical
+cpi,outliers,info,2002-11,change in the year-over-year rate is +7.6 robust standard deviations from typical
+weekly_earnings,outliers,info,2020-04,month-to-month change is +5.9 robust standard deviations from typical
+retail_sales,outliers,info,2020-03,month-to-month change is -8.3 robust standard deviations from typical
+retail_sales,outliers,info,2020-04,month-to-month change is -10.2 robust standard deviations from typical
+retail_sales,outliers,info,2020-05,month-to-month change is +11.1 robust standard deviations from typical
+retail_sales,outliers,info,2020-06,month-to-month change is +6.9 robust standard deviations from typical
+retail_sales,outliers,info,2020-09,month-to-month change is +5.6 robust standard deviations from typical
+manufacturing_sales,outliers,info,2020-04,month-to-month change is -7.9 robust standard deviations from typical
+manufacturing_sales,outliers,info,2026-04,month-to-month change is +5.2 robust standard deviations from typical
+ei_beneficiaries,outliers,info,2009-02,month-to-month change is +7.8 robust standard deviations from typical
+ei_beneficiaries,outliers,info,2009-03,month-to-month change is +7.7 robust standard deviations from typical
+ei_beneficiaries,outliers,info,2016-07,month-to-month change is +8.0 robust standard deviations from typical
+ei_beneficiaries,outliers,info,2020-07,month-to-month change is -17.9 robust standard deviations from typical
+ei_beneficiaries,outliers,info,2020-09,month-to-month change is +7.7 robust standard deviations from typical
+ei_beneficiaries,outliers,info,2020-10,month-to-month change is +50.5 robust standard deviations from typical
+ei_beneficiaries,outliers,info,2021-10,month-to-month change is -16.9 robust standard deviations from typical
+crude_oil_production,outliers,info,2017-05,change in the year-over-year rate is +5.2 robust standard deviations from typical
+wti,outliers,info,2020-03,change in the year-over-year rate is -5.4 robust standard deviations from typical
+wti,outliers,info,2020-04,change in the year-over-year rate is -5.9 robust standard deviations from typical
+wti,outliers,info,2020-05,change in the year-over-year rate is +5.2 robust standard deviations from typical
+wti,outliers,info,2021-03,change in the year-over-year rate is +5.3 robust standard deviations from typical

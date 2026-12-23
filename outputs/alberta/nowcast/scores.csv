@@ -1,0 +1,5 @@
+sample,target,n,first,last,indicators_used,own_lag_months,rmse_bridge,rmse_benchmark,relative_rmse,mae_bridge,mae_benchmark,direction_hit_bridge,direction_hit_benchmark
+all,manufacturing_sales,72,2020-11,2026-10,"employment,housing_starts,wti",1,4.0184,4.3873,0.9159,3.1698,3.3506,0.6389,0.6389
+all,retail_sales,68,2021-03,2026-10,"employment,housing_starts,wti",1,2.0788,2.1371,0.9727,1.6108,1.6679,0.6765,0.5000
+excluding_window,manufacturing_sales,58,2022-01,2026-10,"employment,housing_starts,wti",1,4.1794,4.5667,0.9152,3.2530,3.4561,0.6379,0.6034
+excluding_window,retail_sales,58,2022-01,2026-10,"employment,housing_starts,wti",1,1.9520,2.0916,0.9333,1.4733,1.6095,0.7241,0.5000
