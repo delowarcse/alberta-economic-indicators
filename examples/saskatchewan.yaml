@@ -1,0 +1,74 @@
+# The same pipeline for Saskatchewan: only the coordinates change.
+# Vector ids are left out here; `econ fetch` resolves each coordinate to its
+# vector and records it in the manifest. Member ids come from `econ lookup`.
+#
+#   econ run --config examples/saskatchewan.yaml
+
+name: Saskatchewan
+outputs: outputs/saskatchewan
+
+series:
+  - id: employment
+    name: Employment
+    source: {type: statcan, table: 14-10-0287-01, coordinate: "9.3.1.1.1.1"}
+    units: thousands of persons
+    seasonally_adjusted: true
+    rise_means: good
+    activity: true
+    drivers: [wti]
+
+  - id: unemployment_rate
+    name: Unemployment rate
+    source: {type: statcan, table: 14-10-0287-01, coordinate: "9.7.1.1.1.1"}
+    units: percent
+    seasonally_adjusted: true
+    transform: level
+    rise_means: bad
+    activity: true
+
+  - id: cpi
+    name: Consumer Price Index
+    source: {type: statcan, table: 18-10-0004-01, coordinate: "20.2"}
+    units: index, 2002=100
+    seasonally_adjusted: false
+
+  - id: retail_sales
+    name: Retail trade sales
+    source: {type: statcan, table: 20-10-0056-01, coordinate: "15.1.1.2"}
+    units: thousands of dollars
+    seasonally_adjusted: true
+    rise_means: good
+    activity: true
+
+  - id: housing_starts
+    name: Housing starts
+    source: {type: statcan, table: 34-10-0158-01, coordinate: "11"}
+    units: thousands of units, seasonally adjusted at annual rates
+    seasonally_adjusted: true
+    rise_means: good
+    activity: true
+
+  - id: building_permits
+    name: Building permits
+    source: {type: statcan, table: 34-10-0292-01, coordinate: "9.1.1.1.2"}
+    units: thousands of dollars
+    seasonally_adjusted: true
+    rise_means: good
+    activity: true
+
+  - id: wti
+    name: WTI crude oil price
+    source: {type: eia, series: RWTC}
+    units: US dollars per barrel
+    seasonally_adjusted: false
+    publication_lag_days: 5
+
+backtest:
+  origins: 36
+  min_train: 60
+
+nowcast:
+  targets:
+    - target: retail_sales
+      indicators: [employment, housing_starts, wti]
+      days_after_month_end: 20
