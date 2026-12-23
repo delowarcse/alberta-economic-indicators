@@ -212,8 +212,18 @@ def select_models(board: pd.DataFrame) -> pd.DataFrame:
     return best.reset_index(drop=True)
 
 
+FITTED = ("ets", "sarima", "regression")
+
+
 def beat_table(board: pd.DataFrame) -> pd.DataFrame:
-    """For each series and horizon: the best model and whether it beat seasonal naive out of sample."""
+    """For each series and horizon: the best model and whether it beat the benchmarks out of sample.
+
+    Seasonal naive is the benchmark named in the brief, but for a seasonally
+    adjusted series it is easy to beat: last month's value (naive) is the
+    harder test. So the table also reports the best fitted model (ETS, SARIMA
+    or regression) against naive. At 12 months, naive and seasonal naive give
+    the same forecast for an adjusted series, so a ratio of exactly 1 is a tie.
+    """
     rows = []
     for sample, b in board.groupby("sample"):
         for (sid, h), g in b.groupby(["series_id", "horizon"]):
@@ -221,17 +231,27 @@ def beat_table(board: pd.DataFrame) -> pd.DataFrame:
             if others.empty:
                 continue
             best = others.loc[others["rel_mae"].idxmin()]
-            rows.append(
-                {
-                    "sample": sample,
-                    "series_id": sid,
-                    "horizon": h,
-                    "best_model": best["model"],
-                    "best_rel_mae": best["rel_mae"],
-                    "n": int(best["n"]),
-                    "beats_seasonal_naive": bool(best["rel_mae"] < 1),
-                    "models_beating": int((others["rel_mae"] < 1).sum()),
-                    "models_scored": len(others),
-                }
-            )
+            row = {
+                "sample": sample,
+                "series_id": sid,
+                "horizon": h,
+                "best_model": best["model"],
+                "best_rel_mae": best["rel_mae"],
+                "n": int(best["n"]),
+                "beats_seasonal_naive": bool(best["rel_mae"] < 1),
+                "models_beating": int((others["rel_mae"] < 1).sum()),
+                "models_scored": len(others),
+                "best_fitted_model": None,
+                "fitted_vs_naive": np.nan,
+                "fitted_beats_naive": None,
+            }
+            fitted = others[others.model.isin(FITTED)]
+            naive = others[others.model == "naive"]
+            if len(fitted) and len(naive) and naive["rel_mae"].iloc[0] > 0:
+                bf = fitted.loc[fitted["rel_mae"].idxmin()]
+                ratio = bf["rel_mae"] / naive["rel_mae"].iloc[0]
+                row.update(
+                    best_fitted_model=bf["model"], fitted_vs_naive=ratio, fitted_beats_naive=bool(ratio < 1)
+                )
+            rows.append(row)
     return pd.DataFrame(rows)

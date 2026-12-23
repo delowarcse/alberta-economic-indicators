@@ -108,6 +108,8 @@ def test_scoreboard_selection_and_beats(config, obs):
     beats = backtest.beat_table(board)
     assert set(beats["horizon"]) == {1, 3, 12}
     assert beats["models_scored"].max() == 2
+    assert set(beats["best_fitted_model"].dropna()) <= {"regression"}
+    assert beats["fitted_vs_naive"].notna().all()
 
 
 def test_empty_inputs():

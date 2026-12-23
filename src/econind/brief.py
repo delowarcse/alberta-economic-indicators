@@ -144,31 +144,37 @@ def build(config: Config) -> str:
                 )
 
     fc_path = out / "forecast" / "forecasts.csv"
-    beat_path = out / "backtest" / "beat_table.csv"
-    if fc_path.exists() and beat_path.exists():
+    board_path = out / "backtest" / "scoreboard.csv"
+    if fc_path.exists() and board_path.exists():
         fc = pd.read_csv(fc_path)
-        beats = pd.read_csv(beat_path)
+        board = pd.read_csv(board_path)
+        board = board[board["sample"] == "all"]
         sel = fc[fc["selected"]]
         lines += [
             "",
             "## Forecasts",
             "",
-            "Each series uses the model with the best rolling-origin backtest record; the table shows its forecast "
-            f"for three and twelve months past the latest month, with an {int(config.backtest.coverage * 100)}% "
-            "prediction interval.",
+            "Each series uses the model with the best rolling-origin backtest record. The table shows its forecast "
+            f"three and twelve months past the latest month, with an {int(config.backtest.coverage * 100)}% "
+            "prediction interval, and its backtest error three months ahead relative to two simple benchmarks: "
+            "repeating last year's value (seasonal naive) and repeating last month's (naive). Below 1 means the "
+            "model was more accurate than the benchmark.",
             "",
-            "| Indicator | Model | 3 months ahead | 12 months ahead | Beat seasonal naive at 12 months? |",
-            "|---|---|---:|---:|---|",
+            "| Indicator | Model | 3 months ahead | 12 months ahead | Error vs seasonal naive | Error vs naive |",
+            "|---|---|---:|---:|---:|---:|",
         ]
         for s in config.series:
             f = sel[sel["series_id"] == s.id]
             if f.empty:
                 continue
+            model = f["model"].iloc[0]
             f3, f12 = f[f["step"] == 3], f[f["step"] == min(12, f["step"].max())]
-            b = beats[(beats["series_id"] == s.id) & (beats["horizon"] == 12) & (beats["sample"] == "all")]
-            yes = "n/a" if b.empty else ("yes" if b["beats_seasonal_naive"].iloc[0] else "no")
+            b = board[(board["series_id"] == s.id) & (board["horizon"] == 3)].set_index("model")["rel_mae"]
+            vs_sn = b.get(model, np.nan)
+            vs_n = vs_sn / b["naive"] if "naive" in b and b["naive"] > 0 else np.nan
             lines.append(
-                f"| {s.name} | {MODEL_NAMES.get(f['model'].iloc[0], f['model'].iloc[0])} | {_cell(f3)} | {_cell(f12)} | {yes} |"
+                f"| {s.name} | {MODEL_NAMES.get(model, model)} | {_cell(f3)} | {_cell(f12)} | "
+                f"{_num(vs_sn, 2)} | {_num(vs_n, 2)} |"
             )
 
     lines += ["", "## Data quality", ""]
